@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloudstream Guide ☁️</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2330;
+    --border: #30363d;
+    --accent: #2f81f7;
+    --accent2: #388bfd;
+    --accent-glow: rgba(47,129,247,0.18);
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --text-dim: #6e7681;
+    --green: #3fb950;
+    --orange: #d29922;
+    --red: #f85149;
+    --purple: #bc8cff;
+    --pink: #ff7eb6;
+    --radius: 10px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #0f1e35 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(47,129,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent-glow);
+    border: 1px solid rgba(47,129,247,0.4);
+    color: var(--accent2);
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 14px; border-radius: 20px; margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 6vw, 52px);
+    font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 14px;
+    background: linear-gradient(135deg, #e6edf3 30%, #7ab9f5 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-sub { color: var(--text-muted); font-size: 16px; max-width: 560px; margin: 0 auto 30px; }
+  .apk-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #fff; font-weight: 600; font-size: 14px;
+    padding: 11px 24px; border-radius: 8px; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 0 20px rgba(47,129,247,0.3);
+  }
+  .apk-btn:hover { background: var(--accent2); transform: translateY(-1px); }
+  .apk-btn svg { width: 16px; height: 16px; }
+
+  /* LAYOUT */
+  .wrapper { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; }
+
+  /* SIDEBAR */
+  .sidebar { position: sticky; top: 24px; }
+  .sidebar-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 10px; padding-left: 4px; }
+  .nav-list { list-style: none; }
+  .nav-list li + li { margin-top: 2px; }
+  .nav-list a { display: block; padding: 6px 10px; border-radius: 6px; color: var(--text-muted); text-decoration: none; font-size: 13.5px; transition: background 0.15s, color 0.15s; border-left: 2px solid transparent; }
+  .nav-list a:hover, .nav-list a.active { background: var(--surface); color: var(--text); border-left-color: var(--accent); }
+  .nav-list .sub { padding-left: 20px; font-size: 12.5px; }
+
+  /* MAIN */
+  .main > section { margin-bottom: 48px; }
+  .section-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+
+  /* FEATURE LIST */
+  .feature-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .feature-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--border); background: var(--surface); transition: background 0.15s; }
+  .feature-item:last-child { border-bottom: none; }
+  .feature-item:hover { background: var(--surface2); }
+  .fi-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; width: 28px; text-align: center; }
+  .fi-body h3 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .fi-body p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  /* REPO CARDS */
+  .repo-list { display: flex; flex-direction: column; gap: 14px; }
+  .repo-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; transition: border-color 0.2s; }
+  .repo-card:hover { border-color: rgba(47,129,247,0.5); }
+  .repo-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+  .repo-name { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 12px; background: var(--accent-glow); color: var(--accent2); border: 1px solid rgba(47,129,247,0.3); }
+  .badge.green { background: rgba(63,185,80,0.12); color: var(--green); border-color: rgba(63,185,80,0.3); }
+  .badge.orange { background: rgba(210,153,34,0.12); color: var(--orange); border-color: rgba(210,153,34,0.3); }
+  .badge.purple { background: rgba(188,140,255,0.12); color: var(--purple); border-color: rgba(188,140,255,0.3); }
+  .repo-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+  .code-block { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #79c0ff; display: flex; align-items: center; justify-content: space-between; gap: 8px; overflow-x: auto; }
+  .code-block span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .copy-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text-muted); font-size: 11px; padding: 3px 10px; border-radius: 5px; cursor: pointer; flex-shrink: 0; transition: background 0.15s, color 0.15s; font-family: 'Inter', sans-serif; }
+  .copy-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .shortcode-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .sc-label { font-size: 12px; color: var(--text-dim); }
+  .sc-chip { background: var(--surface2); border: 1px solid var(--border); color: #ffa657; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 2px 10px; border-radius: 5px; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag { background: var(--surface2); border: 1px solid var(--border); font-size: 11.5px; color: var(--text-muted); padding: 2px 9px; border-radius: 5px; }
+
+  /* STEPS */
+  .steps { list-style: none; counter-reset: step; }
+  .steps li { counter-increment: step; display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .steps li:last-child { border-bottom: none; }
+  .step-num { flex-shrink: 0; width: 28px; height: 28px; background: var(--accent-glow); border: 1px solid rgba(47,129,247,0.4); color: var(--accent2); font-size: 12px; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .step-num::before { content: counter(step); }
+  .steps li p { font-size: 14px; }
+  .steps li p strong { color: var(--text); }
+
+  /* CALLOUT */
+  .callout { border-radius: var(--radius); padding: 14px 16px; font-size: 13.5px; margin: 16px 0; display: flex; gap: 10px; align-items: flex-start; line-height: 1.6; }
+  .callout.warn { background: rgba(210,153,34,0.1); border: 1px solid rgba(210,153,34,0.3); color: #d2a246; }
+  .callout.info { background: rgba(47,129,247,0.08); border: 1px solid rgba(47,129,247,0.25); color: #7ab9f5; }
+  .callout.tip  { background: rgba(63,185,80,0.08); border: 1px solid rgba(63,185,80,0.25); color: #56d364; }
+  .callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* PLAYER LIST */
+  .player-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .player-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; }
+  .player-list li .dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+
+  /* STREMIO TOGGLE SYSTEM */
+  .addon-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .tab-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+  .tab-btn.active { background: var(--accent-glow); border-color: var(--accent); color: var(--accent2); }
+  .tab-btn .count { background: var(--surface2); border-radius: 10px; padding: 1px 7px; font-size: 11px; }
+  .tab-btn.active .count { background: rgba(47,129,247,0.25); }
+
+  .addon-group { display: none; }
+  .addon-group.visible { display: block; }
+
+  .addon-list { display: flex; flex-direction: column; gap: 10px; }
+  .addon-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; transition: border-color 0.2s;
+  }
+  .addon-item:hover { border-color: rgba(47,129,247,0.4); }
+  .addon-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 16px; cursor: pointer; gap: 12px;
+    user-select: none;
+  }
+  .addon-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .addon-name { font-weight: 600; font-size: 14px; }
+  .addon-desc-short { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .type-tag { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 10px; flex-shrink: 0; letter-spacing: 0.04em; }
+  .type-catalog { background: rgba(188,140,255,0.12); color: var(--purple); border: 1px solid rgba(188,140,255,0.3); }
+  .type-http    { background: rgba(63,185,80,0.12);  color: var(--green);  border: 1px solid rgba(63,185,80,0.3); }
+  .type-torrent { background: rgba(210,153,34,0.12); color: var(--orange); border: 1px solid rgba(210,153,34,0.3); }
+  .type-both    { background: rgba(47,129,247,0.12); color: var(--accent2); border: 1px solid rgba(47,129,247,0.3); }
+  .type-adult   { background: rgba(248,81,73,0.12);  color: var(--red);   border: 1px solid rgba(248,81,73,0.3); }
+  .chevron { color: var(--text-dim); flex-shrink: 0; transition: transform 0.2s; font-size: 12px; }
+  .addon-item.open .chevron { transform: rotate(180deg); }
+  .addon-body { display: none; padding: 0 16px 14px; border-top: 1px solid var(--border); }
+  .addon-item.open .addon-body { display: block; }
+  .addon-url-row { margin-top: 12px; }
+  .addon-url-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; }
+  .addon-note { font-size: 13px; color: var(--text-muted); margin-top: 10px; line-height: 1.6; }
+
+  /* COMPARE TABLE */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 20px; }
+  .compare-table th { background: var(--surface2); color: var(--text-muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  .compare-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .compare-table tr:hover td { background: var(--surface2); }
+  .yes { color: var(--green); font-weight: 600; }
+  .no  { color: var(--red); }
+
+  /* FOOTER */
+  .footer { text-align: center; padding: 32px 24px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 13px; }
+
+  /* MOBILE */
+  @media (max-width: 700px) {
+    .wrapper { grid-template-columns: 1fr; gap: 0; padding: 24px 16px 60px; }
+    .sidebar { display: none; }
+    .hero { padding: 40px 16px 32px; }
+    .code-block { font-size: 11px; }
+    .addon-desc-short { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Open Source · Ad Free · Extension Based</div>
+  <h1>Cloudstream ☁️</h1>
+  <p class="hero-sub">এক অ্যাপেই সিনেমা, সিরিজ, লাইভ টিভি, অ্যানিমে, FTP কন্টেন্ট — সব এক জায়গায়।</p>
+  <a href="https://github.com/recloudstream/cloudstream/releases" target="_blank" class="apk-btn">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    APK Download (v4.7.0)
+  </a>
+</header>
+
+<div class="wrapper">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-label">Contents</div>
+    <ul class="nav-list">
+      <li><a href="#features">📦 ফিচার সমূহ</a></li>
+      <li><a href="#player">🎛️ প্লেয়ার</a></li>
+      <li><a href="#install">⚙️ ইনস্টল ও সেটআপ</a></li>
+      <li><a href="#repos">📡 Extension Repos</a></li>
+      <li><a class="sub" href="#repo-mega">Mega</a></li>
+      <li><a class="sub" href="#repo-extra">Extra (3670)</a></li>
+      <li><a class="sub" href="#repo-redowan">Redowan BDIX</a></li>
+      <li><a class="sub" href="#repo-phisher">Phisher</a></li>
+      <li><a class="sub" href="#repo-csx">Megix / CSX</a></li>
+      <li><a href="#stremio">📺 Stremio গাইড</a></li>
+      <li><a class="sub" href="#stremio-setup">সেটআপ</a></li>
+      <li><a class="sub" href="#stremio-addons">Addon লিস্ট</a></li>
+      <li><a href="#tips">💡 টিপস</a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+
+    <!-- FEATURES -->
+    <section id="features">
+      <h2 class="section-title"><span>📦</span> কী কী পাচ্ছেন?</h2>
+      <div class="feature-list">
+        <div class="feature-item"><div class="fi-icon">🗂️</div><div class="fi-body"><h3>FTP Content</h3><p>Circle FTP, SamFTP, Discovery FTP — সরাসরি দেখুন বা ডাউনলোড করুন।</p></div></div>
+        <div class="feature-item"><div class="fi-icon">🏏</div><div class="fi-body"><h3>লাইভ স্পোর্টস ও টিভি</h3><p>Cricfy দিয়ে খেলাধুলা ও লাইভ চ্যানেল। M3U ফাইল ইমপোর্ট করুন।</p></div></div>
+        <div class="feature-item"><div class="fi-icon">🎬</div><div class="fi-body"><h3>অনলাইন স্ট্রিমিং সাইট</h3><p>Hdhub4u, Cinevood, Vegamoviesx, Moviepk, Castle TV, Moviebox, Enthusiast TV ইত্যাদি।</p></div></div>
+        <div class="feature-item"><div class="fi-icon">📺</div><div class="fi-body"><h3>Stremio Integration</h3><p>Stremio HTTP addon লিংক সরাসরি Cloudstream-এ যোগ করে ব্যবহার করুন।</p></div></div>
+        <div class="feature-item"><div class="fi-icon">🎌</div><div class="fi-body"><h3>অ্যানিমে ও কার্টুন</h3><p>HiAnime, AnimePahe, Kickassanime-সহ প্রচুর ডেডিকেটেড সোর্স।</p></div></div>
+        <div class="feature-item"><div class="fi-icon">🔗</div><div class="fi-body"><h3>YouTube / Dailymotion</h3><p>YouTube ও Dailymotion অ্যাক্সেস করুন। পাবলিক টরেন্ট সাইটও যোগ করা যায়।</p></div></div>
+        <div class="feature-item"><div class="fi-icon">⬇️</div><div class="fi-body"><h3>ডাউনলোড</h3><p>প্রায় সব সোর্স থেকে সরাসরি ডাউনলোড করা যায়।</p></div></div>
+        <div class="feature-item"><div class="fi-icon">🔞</div><div class="fi-body"><h3>Adult (18+)</h3><p>আলাদা অ্যাডাল্ট এক্সটেনশন পাওয়া যায়।</p></div></div>
+      </div>
+    </section>
+
+    <!-- PLAYER -->
+    <section id="player">
+      <h2 class="section-title"><span>🎛️</span> বিল্ট-ইন প্লেয়ার ফিচার</h2>
+      <ul class="player-list">
+        <li><span class="dot"></span>ম্যানুয়ালি সাবটাইটেল যোগ — বাংলা সাপোর্ট সহ</li>
+        <li><span class="dot"></span>সাবটাইটেলের রঙ ও স্টাইল কাস্টমাইজ করুন</li>
+        <li><span class="dot"></span>সাবটাইটেল সিঙ্ক অ্যাডজাস্ট করুন</li>
+        <li><span class="dot"></span>এক্সটার্নাল প্লেয়ারে খোলার অপশন</li>
+        <li><span class="dot"></span>আরও প্রচুর ফিচার — এক্সপ্লোর করার মতো</li>
+      </ul>
+    </section>
+
+    <!-- INSTALL -->
+    <section id="install">
+      <h2 class="section-title"><span>⚙️</span> ইনস্টল ও এক্সটেনশন সেটআপ</h2>
+      <ol class="steps">
+        <li><div class="step-num"></div><p>GitHub থেকে APK ডাউনলোড করে ইনস্টল করুন।</p></li>
+        <li><div class="step-num"></div><p><strong>Settings → Extensions</strong>-এ যান।</p></li>
+        <li><div class="step-num"></div><p><strong>➕ বাটন</strong> চাপুন।</p></li>
+        <li><div class="step-num"></div><p>নিচের shortcode বা repo URL দিয়ে OK করুন।</p></li>
+        <li><div class="step-num"></div><p>রিপো লোড হলে পছন্দমতো এক্সটেনশন ডাউনলোড করুন।</p></li>
+        <li><div class="step-num"></div><p>সম্পূর্ণ লিস্ট: <a href="https://cloudstream.miraheze.org/wiki/Special:MyLanguage/List_of_extensions" target="_blank" style="color:var(--accent2)">cloudstream.miraheze.org →</a></p></li>
+      </ol>
+    </section>
+
+    <!-- REPOS -->
+    <section id="repos">
+      <h2 class="section-title"><span>📡</span> Extension Repositories</h2>
+      <div class="repo-list">
+
+        <div class="repo-card" id="repo-mega">
+          <div class="repo-header"><div class="repo-name">1️⃣ Mega Repository <span class="badge green">সবার আগে</span></div></div>
+          <p class="repo-desc">সব ধরনের এক্সটেনশনের বিশাল কালেকশন।</p>
+          <div class="shortcode-row"><span class="sc-label">Shortcode:</span><span class="sc-chip">3737</span><span class="sc-label">বা</span><span class="sc-chip">megarepo</span></div>
+          <div class="code-block"><span>https://raw.githubusercontent.com/self-similarity/MegaRepo/builds/repo.json</span><button class="copy-btn" onclick="copyText(this,'https://raw.githubusercontent.com/self-similarity/MegaRepo/builds/repo.json')">Copy</button></div>
+        </div>
+
+        <div class="repo-card" id="repo-extra">
+          <div class="repo-header"><div class="repo-name">2️⃣ Extra Repository</div></div>
+          <p class="repo-desc">অতিরিক্ত এক্সটেনশনের জন্য।</p>
+          <div class="shortcode-row"><span class="sc-label">Shortcode:</span><span class="sc-chip">3670</span></div>
+        </div>
+
+        <div class="repo-card" id="repo-redowan">
+          <div class="repo-header"><div class="repo-name">3️⃣ Redowan's BDIX 🇧🇩 <span class="badge orange">Bangladesh</span></div></div>
+          <p class="repo-desc">Circle FTP, SamFTP, Discovery FTP-সহ বাংলাদেশি BDIX সার্ভারের কন্টেন্টের জন্য।</p>
+          <div class="shortcode-row"><span class="sc-label">Shortcode:</span><span class="sc-chip">redowan</span></div>
+          <div class="code-block"><span>https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/builds/repo.json</span><button class="copy-btn" onclick="copyText(this,'https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/builds/repo.json')">Copy</button></div>
+        </div>
+
+        <div class="repo-card" id="repo-phisher">
+          <div class="repo-header"><div class="repo-name">4️⃣ Phisher Repository <span class="badge">Stremio সাপোর্ট</span></div></div>
+          <p class="repo-desc">অ্যানিমে, K-Drama, Hindi কন্টেন্ট + Stremio addon ইন্টিগ্রেশন।</p>
+          <div class="shortcode-row"><span class="sc-label">Shortcode:</span><span class="sc-chip">phisherrepo</span></div>
+          <div class="code-block" style="margin-bottom:10px"><span>https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/refs/heads/builds/repo.json</span><button class="copy-btn" onclick="copyText(this,'https://raw.githubusercontent.com/phisher98/cloudstream-extensions-phisher/refs/heads/builds/repo.json')">Copy</button></div>
+          <div class="tag-list"><span class="tag">AllWish</span><span class="tag">DoraBash</span><span class="tag">HiAnime</span><span class="tag">AnimeCloud</span><span class="tag">ShowFlix</span><span class="tag">StremioAddon</span><span class="tag">StremioX</span><span class="tag">HDhub4u</span><span class="tag">Jellyfin</span></div>
+        </div>
+
+        <div class="repo-card" id="repo-csx">
+          <div class="repo-header"><div class="repo-name">5️⃣ Megix / CSX Repository <span class="badge purple">Hindi · English</span></div></div>
+          <p class="repo-desc">Hindi ও English মুভি-সিরিজের জন্য।</p>
+          <div class="shortcode-row"><span class="sc-label">Shortcode:</span><span class="sc-chip">csx</span></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STREMIO -->
+    <section id="stremio">
+      <h2 class="section-title"><span>📺</span> Stremio Addon গাইড</h2>
+
+      <div class="callout info">
+        <span class="callout-icon">ℹ️</span>
+        <span>Phisher repo-র <strong>StremioAddon</strong> ও <strong>StremioX</strong> এক্সটেনশন ইনস্টল করলে Cloudstream-এর ভেতর থেকেই Stremio addon HTTP URL ব্যবহার করা যায়।</span>
+      </div>
+
+      <table class="compare-table">
+        <thead><tr><th>বিষয়</th><th>StremioAddon</th><th>StremioX</th></tr></thead>
+        <tbody>
+          <tr><td>কাজ</td><td>Stream addon লিংক যোগ</td><td>উন্নত ভার্সন</td></tr>
+          <tr><td>Catalogue addon</td><td class="no">❌</td><td class="yes">✅ (StremioC দিয়ে)</td></tr>
+          <tr><td>ব্যবহার</td><td>সহজ</td><td>বেশি ফিচার</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <span>এটা Stremio অ্যাপের সম্পূর্ণ বিকল্প নয়। শুধুমাত্র <strong>HTTP stream addon</strong> কাজ করে — Torrent বা Catalogue-only addon সরাসরি play হবে না।</span>
+      </div>
+
+      <!-- SETUP -->
+      <div id="stremio-setup" style="margin-top:24px">
+        <h3 style="font-size:16px;font-weight:600;margin-bottom:14px;color:var(--text)">🔧 সেটআপ করার নিয়ম</h3>
+        <ol class="steps">
+          <li><div class="step-num"></div><p>Phisher repo (<span class="sc-chip" style="display:inline;font-size:12px">phisherrepo</span>) যোগ করুন।</p></li>
+          <li><div class="step-num"></div><p>Extensions লিস্ট থেকে <strong>StremioAddon</strong> ডাউনলোড করুন।</p></li>
+          <li><div class="step-num"></div><p><strong>Settings → StremioAddon</strong> — addon manifest URL (HTTP) Add করুন।</p></li>
+          <li><div class="step-num"></div><p>লিংক সেভ হয়ে যাবে। যেকোনো সময় Delete করা যাবে।</p></li>
+          <li><div class="step-num"></div><p>যোগ করা addon থেকে স্বয়ংক্রিয়ভাবে stream লোড হবে।</p></li>
+        </ol>
+      </div>
+
+      <!-- ADDON LIST -->
+      <div id="stremio-addons" style="margin-top:32px">
+        <h3 style="font-size:16px;font-weight:600;margin-bottom:6px;color:var(--text)">🌐 Stremio Addon লিস্ট</h3>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">Type বুঝে addon বেছে নিন — শুধু HTTP addon-ই Cloudstream-এ সরাসরি কাজ করে।</p>
+
+        <!-- TYPE LEGEND -->
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;font-size:12px;">
+          <span class="type-tag type-catalog">📂 Catalogue</span> <span style="color:var(--text-muted);font-size:12px;align-self:center">— মেটাডেটা ও ব্রাউজিং, stream দেয় না</span><br>
+          <span class="type-tag type-http">🟢 HTTP Stream</span> <span style="color:var(--text-muted);font-size:12px;align-self:center">— সরাসরি play হয় Cloudstream-এ</span><br>
+          <span class="type-tag type-torrent">🟡 Torrent</span> <span style="color:var(--text-muted);font-size:12px;align-self:center">— Debrid লাগতে পারে</span><br>
+          <span class="type-tag type-both">🔵 Catalogue + Stream</span> <span style="color:var(--text-muted);font-size:12px;align-self:center">— দুটোই আছে</span>
+        </div>
+
+        <!-- TABS -->
+        <div class="addon-tabs">
+          <button class="tab-btn active" onclick="showTab('all',this)">সব <span class="count" id="cnt-all"></span></button>
+          <button class="tab-btn" onclick="showTab('http',this)">🟢 HTTP Stream <span class="count" id="cnt-http"></span></button>
+          <button class="tab-btn" onclick="showTab('catalog',this)">📂 Catalogue <span class="count" id="cnt-catalog"></span></button>
+          <button class="tab-btn" onclick="showTab('torrent',this)">🟡 Torrent <span class="count" id="cnt-torrent"></span></button>
+          <button class="tab-btn" onclick="showTab('both',this)">🔵 Catalogue+Stream <span class="count" id="cnt-both"></span></button>
+          <button class="tab-btn" onclick="showTab('adult',this)">🔞 Adult <span class="count" id="cnt-adult"></span></button>
+        </div>
+
+        <div class="addon-list" id="addonList"></div>
+
+        <div class="callout tip" style="margin-top:16px">
+          <span class="callout-icon">💡</span>
+          <span>আরও addon খুঁজতে: <a href="https://stremio-addons.net" target="_blank" style="color:inherit;font-weight:600">stremio-addons.net →</a> — Install বাটনে ক্লিক করলে manifest URL পাবেন।</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIPS -->
+    <section id="tips">
+      <h2 class="section-title"><span>💡</span> টিপস</h2>
+      <ul class="player-list">
+        <li><span class="dot"></span>Third-party সাইট থেকে APK না নিয়ে সবসময় <strong>GitHub Releases</strong> থেকে নিন।</li>
+        <li><span class="dot"></span>VPN ছাড়া GitHub raw URL লোড না হলে VPN অন করে রিপো যোগ করুন।</li>
+        <li><span class="dot"></span>অ্যাপ আপডেট পেলে Settings → Extensions থেকে pull-to-refresh দিন।</li>
+        <li><span class="dot"></span>Stremio-তে শুধু HTTP stream addon যোগ করুন — torrent addon Cloudstream-এ কাজ করবে না।</li>
+        <li><span class="dot"></span>Torrentio-র মতো torrent addon ব্যবহারে VPN থাকা নিরাপদ।</li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <p>Now Enjoy! 🎉</p>
+</footer>
+
+<script>
+const ADDONS = [
+  {
+    name: "IMDB Catalogs (RPDB)",
+    type: "catalog",
+    desc: "IMDB মুভি ও সিরিজ লিস্ট, Rating Poster সহ",
+    note: "Catalogue-only addon — শুধু ব্রাউজিংয়ের জন্য, stream দেয় না।",
+    url: "https://1fe84bc728af-imdb-catalogs.baby-beamup.club/t0-free-rpdb/poster-default/manifest.json"
+  },
+  {
+    name: "Cinemeta",
+    type: "catalog",
+    desc: "Stremio-র অফিসিয়াল মেটাডেটা addon",
+    note: "Catalogue-only — মুভি/সিরিজের পোস্টার ও তথ্য দেখায়, stream করে না।",
+    url: "https://v3-cinemeta.strem.io/manifest.json"
+  },
+  {
+    name: "Anime Kitsu",
+    type: "catalog",
+    desc: "Kitsu anime catalogue",
+    note: "Catalogue-only — অ্যানিমে ব্রাউজিংয়ের জন্য।",
+    url: "https://anime-kitsu.strem.fun/manifest.json"
+  },
+  {
+    name: "Torrent Catalogs",
+    type: "catalog",
+    desc: "Torrent-based catalogue addon",
+    note: "Catalogue-only — stream দেয় না।",
+    url: "https://torrent-catalogs.strem.fun/manifest.json"
+  },
+  {
+    name: "Stremio Anime Catalogs (Anilist)",
+    type: "catalog",
+    desc: "Anilist থেকে Trending, Popular, Top Anime catalogue",
+    note: "Catalogue-only — Anilist-এর বিভিন্ন লিস্ট ব্রাউজ করুন।",
+    url: "https://1fe84bc728af-stremio-anime-catalogs.baby-beamup.club/%7B%22search%22%3A%22on%22%2C%22anilist_trending-now%22%3A%22on%22%2C%22anilist_popular-this-season%22%3A%22on%22%2C%22anilist_upcoming-next-season%22%3A%22on%22%2C%22anilist_all-time-popular%22%3A%22on%22%2C%22anilist_top-anime%22%3A%22on%22%7D/manifest.json"
+  },
+  {
+    name: "Watch Next",
+    type: "http",
+    desc: "TMDb recommendation — দেখা কন্টেন্টের নিচে similar দেখায়",
+    note: "HTTP stream addon — resources: stream। দেখা মুভি/সিরিজের similar কন্টেন্ট suggest করে।",
+    url: "https://099757617587-watch-next.baby-beamup.club/manifest.json"
+  },
+  {
+    name: "HdHub",
+    type: "http",
+    desc: "HdHub সাইট থেকে 1080p Asian/Hindi কন্টেন্ট",
+    note: "HTTP stream addon — Configurable, Asian ও Hindi content-এ ভালো।",
+    url: "https://hdhub.thevolecitor.qzz.io/eyJ0b3Jib3giOiJ1bnNldCIsInF1YWxpdGllcyI6IjEwODBwIiwic29ydCI6ImRlc2MiLCJjb250ZW50IjoiYXNpYW4ifQ/manifest.json"
+  },
+  {
+    name: "Cinescrape",
+    type: "http",
+    desc: "Multi-source HTTPS stream scraper (NetMirror সহ)",
+    note: "HTTP stream addon — p2p নেই, সরাসরি HTTPS stream। Fast ও reliable।",
+    url: "https://cinescrape-srkf.onrender.com/manifest.json"
+  },
+  {
+    name: "WebStream RMBG",
+    type: "http",
+    desc: "720p-1080p ফিল্টার করা HTTP stream addon",
+    note: "HTTP stream addon — Resolution filter করা আছে (720p এবং 1080p বাদে সব excluded)।",
+    url: "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club/%7B%22multi%22%3A%22on%22%2C%22includeExternalUrls%22%3A%22on%22%2C%22excludeResolution_Unknown%22%3A%22on%22%2C%22excludeResolution_144p%22%3A%22on%22%2C%22excludeResolution_240p%22%3A%22on%22%2C%22excludeResolution_360p%22%3A%22on%22%2C%22excludeResolution_480p%22%3A%22on%22%2C%22excludeResolution_576p%22%3A%22on%22%2C%22excludeResolution_1440p%22%3A%22on%22%2C%22excludeResolution_2160p%22%3A%22on%22%2C%22excludeResolution_720p%22%3A%22on%22%7D/manifest.json"
+  },
+  {
+    name: "Torrentio",
+    type: "torrent",
+    desc: "জনপ্রিয় torrent-based stream addon",
+    note: "Torrent addon — Debrid service (Real-Debrid, AllDebrid) থাকলে সবচেয়ে ভালো কাজ করে। VPN ব্যবহার করুন।",
+    url: "https://torrentio.strem.fun/manifest.json"
+  },
+  {
+    name: "MediaFusion",
+    type: "torrent",
+    desc: "Debrid + torrent based advanced stream addon",
+    note: "Torrent/Debrid addon — ElfHosted-এর সেরা pick। Debrid service ছাড়া সীমিত।",
+    url: "https://mediafusion.elfhosted.com/manifest.json"
+  },
+  {
+    name: "AnilistStream",
+    type: "both",
+    desc: "Anilist sync সহ anime catalogue ও stream",
+    note: "Catalogue + Stream — Anilist account token লাগবে। Anime search ও streaming দুটোই করে।",
+    url: "https://aniliststream.edmit.in/manifest.json"
+  },
+  {
+    name: "AnimePahe",
+    type: "both",
+    desc: "AnimePahe থেকে anime catalogue ও stream",
+    note: "Catalogue + Stream — AnimePahe-এর latest anime list ও stream দুটোই সাপোর্ট করে।",
+    url: "https://stremio-animepahe.tsz1da2a.workers.dev/manifest.json"
+  },
+  {
+    name: "Hanime (18+)",
+    type: "adult",
+    desc: "Adult anime streaming addon",
+    note: "Adult (18+) addon — শুধুমাত্র প্রাপ্তবয়স্কদের জন্য।",
+    url: "https://hanime-stremio.fly.dev/manifest.json"
+  }
+];
+
+function renderAddons(filter) {
+  const list = document.getElementById('addonList');
+  const filtered = filter === 'all' ? ADDONS : ADDONS.filter(a => a.type === filter);
+  list.innerHTML = filtered.map((a, i) => {
+    const typeLabel = {catalog:'📂 Catalogue', http:'🟢 HTTP Stream', torrent:'🟡 Torrent', both:'🔵 Catalogue+Stream', adult:'🔞 Adult'}[a.type];
+    const typeClass = {catalog:'type-catalog', http:'type-http', torrent:'type-torrent', both:'type-both', adult:'type-adult'}[a.type];
+    return `<div class="addon-item" id="addon-${filter}-${i}">
+      <div class="addon-header" onclick="toggleAddon('addon-${filter}-${i}')">
+        <div class="addon-left">
+          <div>
+            <div class="addon-name">${a.name}</div>
+            <div class="addon-desc-short">${a.desc}</div>
+          </div>
+        </div>
+        <span class="type-tag ${typeClass}">${typeLabel}</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="addon-body">
+        <p class="addon-note">${a.note}</p>
+        <div class="addon-url-row">
+          <div class="addon-url-label">Manifest URL</div>
+          <div class="code-block"><span>${a.url}</span><button class="copy-btn" onclick="copyText(this,'${a.url.replace(/'/g,"\\'")}')">Copy</button></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function showTab(filter, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAddons(filter);
+}
+
+function toggleAddon(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+function copyText(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    btn.style.cssText = 'background:var(--green);color:#fff;border-color:var(--green)';
+    setTimeout(() => { btn.textContent = orig; btn.style.cssText = ''; }, 2000);
+  });
+}
+
+// Count badges
+function updateCounts() {
+  const types = ['all','http','catalog','torrent','both','adult'];
+  types.forEach(t => {
+    const el = document.getElementById('cnt-'+t);
+    if(el) el.textContent = t === 'all' ? ADDONS.length : ADDONS.filter(a=>a.type===t).length;
+  });
+}
+
+// Init
+updateCounts();
+renderAddons('all');
+
+// Sidebar active on scroll
+const sections = document.querySelectorAll('section[id], div[id^="repo-"], div[id^="stremio-"]');
+const navLinks = document.querySelectorAll('.nav-list a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const active = document.querySelector(`.nav-list a[href="#${e.target.id}"]`);
+      if(active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
